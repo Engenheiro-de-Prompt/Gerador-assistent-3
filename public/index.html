@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Chatbot Embeddable</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🤖 Gerador de Chatbot Proxy</h1>
+            <p>Crie chatbots seguros e embedáveis para qualquer site usando a API da OpenAI</p>
+        </header>
+        
+        <div class="tabs">
+            <button class="tab-btn active" data-tab="existing">Usar Assistente Existente</button>
+            <button class="tab-btn" data-tab="create">Criar Novo Assistente</button>
+        </div>
+
+        <!-- Tab: Usar Assistente Existente -->
+        <div id="existing-tab" class="tab-content active">
+            <div class="form-container">
+                <div class="input-group">
+                    <label for="apiKey">OpenAI API Key:</label>
+                    <input type="password" id="apiKey" placeholder="sk-...">
+                    <small>Sua chave de API será mantida segura no servidor</small>
+                </div>
+
+                <div class="input-group">
+                    <label for="assistantId">Assistant ID:</label>
+                    <input type="text" id="assistantId" placeholder="asst_...">
+                    <small>ID do assistente que você já criou na OpenAI</small>
+                </div>
+
+                <button id="generateBtn" class="primary-btn">
+                    <span class="btn-text">Gerar Código de Embed</span>
+                    <div class="loading-spinner hidden"></div>
+                </button>
+            </div>
+        </div>
+
+        <!-- Tab: Criar Novo Assistente -->
+        <div id="create-tab" class="tab-content">
+            <div class="form-container">
+                <div class="input-group">
+                    <label for="createApiKey">OpenAI API Key:</label>
+                    <input type="password" id="createApiKey" placeholder="sk-...">
+                    <small>Sua chave de API será mantida segura no servidor</small>
+                </div>
+
+                <div class="input-group">
+                    <label for="assistantName">Nome do Assistente:</label>
+                    <input type="text" id="assistantName" placeholder="Meu Assistente Virtual">
+                    <small>Nome que identificará seu assistente</small>
+                </div>
+
+                <div class="input-group">
+                    <label for="assistantInstructions">Instruções do Assistente:</label>
+                    <textarea id="assistantInstructions" rows="4" placeholder="Você é um assistente útil que ajuda os usuários com suas dúvidas..."></textarea>
+                    <small>Defina como o assistente deve se comportar</small>
+                </div>
+
+                <div class="input-group">
+                    <label for="assistantModel">Modelo:</label>
+                    <select id="assistantModel">
+                        <option value="gpt-4o-mini">GPT-4o Mini (Recomendado)</option>
+                        <option value="gpt-4o">GPT-4o</option>
+                        <option value="gpt-3.5-turbo">GPT-3.5 Turbo</option>
+                    </select>
+                    <small>Escolha o modelo de IA para seu assistente</small>
+                </div>
+
+                <button id="createBtn" class="primary-btn">
+                    <span class="btn-text">Criar Assistente e Gerar Código</span>
+                    <div class="loading-spinner hidden"></div>
+                </button>
+            </div>
+        </div>
+
+        <!-- Resultado -->
+        <div id="result" class="result-container hidden">
+            <div class="success-header">
+                <h2>✅ Chatbot Criado com Sucesso!</h2>
+                <p>Copie o código abaixo e cole no HTML do seu site, antes do fechamento da tag &lt;/body&gt;.</p>
+            </div>
+            
+            <div class="code-container">
+                <pre id="embedCode"></pre>
+                <button id="copyBtn" class="copy-btn">
+                    <span class="copy-text">Copiar Código</span>
+                    <span class="copy-success hidden">✓ Copiado!</span>
+                </button>
+            </div>
+
+            <div class="preview-section">
+                <h3>Preview do Chat:</h3>
+                <div class="preview-container">
+                    <div class="preview-bubble">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+                            <path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"></path>
+                        </svg>
+                    </div>
+                    <p>Assim aparecerá no seu site</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Erro -->
+        <div id="error" class="error-container hidden">
+            <div class="error-content">
+                <h3>❌ Erro</h3>
+                <p id="errorMessage"></p>
+            </div>
+        </div>
+
+        <!-- Informações adicionais -->
+        <div class="info-section">
+            <h3>Como funciona?</h3>
+            <div class="info-grid">
+                <div class="info-card">
+                    <div class="info-icon">🔒</div>
+                    <h4>Seguro</h4>
+                    <p>Sua API Key fica protegida no servidor, nunca exposta no frontend</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">⚡</div>
+                    <h4>Rápido</h4>
+                    <p>Chat responsivo com interface moderna e intuitiva</p>
+                </div>
+                <div class="info-card">
+                    <div class="info-icon">🎨</div>
+                    <h4>Personalizável</h4>
+                    <p>Fácil de integrar em qualquer site com design responsivo</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
